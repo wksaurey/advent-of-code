@@ -3,14 +3,14 @@
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
-        std::cerr << "Missing input arg" << std::endl;
+        std::cerr << "Missing input arg\n";
         return 1;
     }
     std::string filename = argv[1];
     auto lines = readLines(filename);
 
     if (lines.empty()) {
-        std::cerr << "Error opening the file or file is empty!" << std::endl;
+        std::cerr << "Error opening the file or file is empty!\n";
         return 1;
     }
 
