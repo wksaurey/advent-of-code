@@ -1,8 +1,12 @@
 #include <iostream>
 #include "util/io.h"
 
-int main() {
-    std::string filename = "input/day02_test.txt";
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        std::cerr << "Missing input arg" << std::endl;
+        return 1;
+    }
+    std::string filename = argv[1];
     auto lines = readLines(filename);
 
     if (lines.empty()) {
@@ -11,7 +15,7 @@ int main() {
     }
 
     for (const auto& line : lines) {
-
+        // your code here
     }
 
     return 0;

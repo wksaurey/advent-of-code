@@ -1,9 +1,9 @@
-# Run from cpp/:  make dayNN [2025] [test] [DEBUG=1]
+# Run from cpp/:  make dayNN [2026] [test] [DEBUG=1]
 # Layout: util/*.{h,cpp} shared by every year, <YEAR>/dayNN.cpp per puzzle.
 # Binaries run from the input/YEAR/ folder, so input paths are just the input filename.
 
 CXX   := g++
-# a bare year on the command line picks the year: make day01 2025
+# a bare year on the command line picks the year: make day01 2026
 YEAR_ARG := $(firstword $(filter 20%,$(MAKECMDGOALS)))
 YEAR     ?= $(or $(YEAR_ARG),2026)
 DEBUG ?= 0
@@ -41,7 +41,7 @@ all: help
 
 help:
 	@echo "Usage:"
-	@echo "  make dayNN [2025] [test] [DEBUG=1]        build and run dayNN (year defaults to 2026) (test defaults to off)"
+	@echo "  make dayNN [2026] [test] [DEBUG=1]        build and run dayNN (year defaults to 2026) (test defaults to off)"
 	@echo "  make clean                                remove all build products"
 
 $(UTIL_OBJ_DIR)/%.o: util/%.cpp | $(UTIL_OBJ_DIR)
