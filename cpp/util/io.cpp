@@ -1,10 +1,13 @@
 #include "io.h"
+
 #include <fstream>
+#include <string>
+#include <vector>
 
 std::vector<std::string> readLines(const std::string& filename) {
     std::vector<std::string> lines;
     std::ifstream file(filename);
-    
+
     if (file.is_open()) {
         std::string line;
         while (std::getline(file, line)) {
@@ -12,6 +15,6 @@ std::vector<std::string> readLines(const std::string& filename) {
         }
         file.close();
     }
-    
+
     return lines;
 }
