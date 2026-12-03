@@ -75,3 +75,7 @@ That order is the whole rate-limiting story. Most runs never reach gate 6, becau
 - **Point it at a future day.** It must refuse without touching the network.
 - **Put a bad cookie in `.env`.** It must leave no file behind and say the cookie is the problem.
 - **Run a batch.** The timestamps between real requests must respect your gap.
+
+## Progress and decisions, 2026-12-02
+
+Decided: CLI `download_input.py DAY [YEAR]` (ints, year defaults 2026, validated); throttle is a 5 s sleep immediately before the request (author asked "maybe one every few seconds", aocd #59); stdlib `urllib.request`; cookie var `AOC_SESSION`, `USER_AGENT` with repo URL + email kept in .env; on HTTP failure print status + AoC's body and save nothing. Remaining gates and fixes are listed in the 2026-12-02 retro entry.
