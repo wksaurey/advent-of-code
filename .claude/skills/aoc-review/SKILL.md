@@ -19,7 +19,7 @@ Kolter solves these himself. The review checks convention and readability; it ne
 2. **Run the mechanical checks** from `cpp/`:
    - `g++ -std=c++20 -I. -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -fsyntax-only <YEAR>/dayNN.cpp` (his Makefile uses only `-Wall -Wextra`; say which warnings his default build would not show)
    - trailing whitespace (`grep -nE ' +$'`), lines over 100 chars, final newline
-   - `make dayNN [YEAR] test` and record the output, so later edits can be checked for unchanged results
+   - `make NN [YEAR] test` (e.g. `make 03 test`; the `dayNN` goal form was dropped 2026-12-03) and record the output, so later edits can be checked for unchanged results
    - unused and missing includes (clangd `MissingIncludes: Strict` is on; `UnusedIncludes` is not)
 3. **Read for convention**, yardstick = C++ Core Guidelines and mainstream idiom: types (signed/unsigned, `std::size_t` for sizes and indexes), `const` on fixed data, initialization (ES.20; a `do`/`while` that reads what its body sets is the accepted exception), names that say what a value is, debug output left in the answer path (the Makefile's `DEBUG=1` / `-DDEBUG` is the switch), blank-line grouping, `'\n'` vs `"\n"`.
 4. **Write the note** to `.claude/notes/dayNN-YEAR-review-YYYY-MM-DD.md`: scope line, mechanical results, one-line overall verdict, then one `##` heading per finding naming the thing, with line numbers, what departs from convention, and why the convention exists (cite the guideline ID when there is one).
