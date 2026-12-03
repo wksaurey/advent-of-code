@@ -31,3 +31,4 @@
 - [decision] Plural/singular range-for naming (lines/line) is his deliberate convention; not a finding.
 - [lesson] Part 2 greedy (repeats cost a full lap = 6, a backwards switch = 5, so group letters and walk the ring in reverse from r) matched brute-force max on 2100 random strings; .claude/scratch/day02_greedy_check.py.
 - [retro] Created .claude/skills/aoc-review/SKILL.md (review checklist, strict-flag build, note format, KEPT/DROPPED carry-forward, walkthrough rules). Loads only in sessions started inside aoc/. Division of labour (Kolter, 2026-12-02): he commits his code; Claude commits .claude/.
+- [decision] Downloader CLI (Kolter, 2026-12-02): `python download_input.py day03 2026`, day as the Makefile-style string, year required. Claude added only the argparse boilerplate at his explicit request; parsing/validating "day03" and every gate stay his.
