@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 #include "util/io.h"
 
 int main(int argc, char *argv[]) {
