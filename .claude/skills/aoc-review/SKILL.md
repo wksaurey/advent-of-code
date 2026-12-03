@@ -29,6 +29,6 @@ Kolter solves these himself. The review checks convention and readability; it ne
 
 - One finding per message; order by consequence (type bugs and warnings first, cosmetic last).
 - Flag low confidence: "I expect you to keep this one" on taste items.
-- His stated convention beats a generic rule. Plural collection / singular element (`lines`/`line`) is his deliberate style and the standard range-for idiom: do not flag it.
+- His stated convention beats a generic rule. Plural collection / singular element (`lines`/`line`) is his deliberate style and the standard range-for idiom: do not flag it. Same for operator spacing: operands tight, spaces only around the comparator or assignment (`row_index+size < height`, PEP 8's mixed-precedence style), and `for` headers tight (`i=0`) because each clause is its own unit.
 - After each change he makes, re-run the strict build and the test, confirm the output did not change, then move on.
 - Record every outcome in the note: RESOLVED, KEPT (with reason), or DROPPED (with reason and "do not re-raise"), plus an Outcome line at the top.
