@@ -1,10 +1,15 @@
-# Run from cpp/:  make dayNN [2026] [test] [DEBUG=1]
+# Run from cpp/:  make NN [2026] [test] [DEBUG=1]
 # Layout: util/*.{h,cpp} shared by every year, <YEAR>/dayNN.cpp per puzzle.
 # Binaries run from the input/YEAR/ folder, so input paths are just the input filename.
 
 CXX   := g++
-# a bare year on the command line picks the year: make day01 2026
-YEAR_ARG := $(firstword $(filter 20%,$(MAKECMDGOALS)))
+# the day goals: make 01 ... make 25
+DAYS := $(shell seq -w 1 25)
+# single-digit aliases: make 3 runs make 03
+SHORT_DAYS := $(shell seq 1 9)
+# a bare year on the command line picks the year: make 01 2026
+# (days are filtered out first, or day 20 would be read as a year)
+YEAR_ARG := $(firstword $(filter-out $(DAYS),$(filter 20%,$(MAKECMDGOALS))))
 YEAR     ?= $(or $(YEAR_ARG),2026)
 DEBUG ?= 0
 TEST_ARG := $(firstword $(filter test,$(MAKECMDGOALS)))
@@ -41,7 +46,7 @@ all: help
 
 help:
 	@echo "Usage:"
-	@echo "  make dayNN [2026] [test] [DEBUG=1]        build and run dayNN (year defaults to 2026) (test defaults to off)"
+	@echo "  make NN [2026] [test] [DEBUG=1]           build and run day NN, e.g. make 3 or make 03 (year defaults to 2026) (test defaults to off)"
 	@echo "  make clean                                remove all build products"
 
 $(UTIL_OBJ_DIR)/%.o: util/%.cpp | $(UTIL_OBJ_DIR)
@@ -53,8 +58,12 @@ $(DAY_OBJ_DIR)/day%.o: $(YEAR)/day%.cpp | $(DAY_OBJ_DIR)
 $(BIN_DIR)/day%: $(DAY_OBJ_DIR)/day%.o $(UTIL_OBJ) | $(BIN_DIR)
 	$(CXX) $(OPTFLAGS) $^ -o $@
 
-day%: $(BIN_DIR)/day%
+# static pattern rule: only the listed day numbers match, so % never catches other goals
+$(DAYS): %: $(BIN_DIR)/day%
 	cd .. && ./cpp/$< input/$(YEAR)/day$*$(INPUT_END).txt
+
+$(SHORT_DAYS): %: 0%
+	@:
 
 $(UTIL_OBJ_DIR) $(DAY_OBJ_DIR) $(BIN_DIR):
 	mkdir -p $@
@@ -66,7 +75,7 @@ clean:
 
 # keep objects and binaries between runs instead of deleting them as intermediates
 .SECONDARY:
-.PHONY: all help clean
+.PHONY: all help clean $(DAYS) $(SHORT_DAYS)
 
 # the year is not a real target; give it a silent no-op so make doesn't complain
 ifneq ($(YEAR_ARG),)
