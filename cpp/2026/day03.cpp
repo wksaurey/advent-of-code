@@ -51,11 +51,15 @@ std::size_t rotatedSquareCount(const std::vector<std::string>& forest_map,
             std::cout << "Top Left: Row " << row_index << ", Col " << col_index << '\n';
             std::cout << "Top Right: Row " << row_index+y_offset << ", Col " << col_index+x_offset  << '\n';
             std::cout << "Bottom Left: Row " << row_index+x_offset << ", Col " << col_index-y_offset  << '\n';
-            std::cout << "Bottom Right: Row " << row_index+x_offset+y_offset << ", Col " << col_index-x_offset  << "\n\n";
+            std::cout << "Bottom Right: Row " << row_index+x_offset+y_offset << ", Col " << col_index+x_offset  << "\n\n";
+            std::cout << "top_right" << isTree(forest_map, row_index+y_offset, col_index+x_offset);
+            std::cout << "bottom_left" << isTree(forest_map, row_index+x_offset, col_index-y_offset);
+            std::cout << "bottom_right" << isTree(forest_map, row_index+x_offset+y_offset, col_index+x_offset);
             bool top_right = isTree(forest_map, row_index+y_offset, col_index+x_offset);
             bool bottom_left = isTree(forest_map, row_index+x_offset, col_index-y_offset);
-            bool bottom_right = isTree(forest_map, row_index+x_offset+y_offset, col_index-x_offset);
+            bool bottom_right = isTree(forest_map, row_index+x_offset+y_offset, col_index+x_offset);
             if (top_right && bottom_left && bottom_right) {
+                std::cout << "Found Square: " << square_count << '\n';
                 square_count++;
             }
         }
@@ -90,6 +94,7 @@ int main(int argc, char *argv[]) {
             if (!top_left) {
                 continue;
             }
+            std::cout << "Found top left: row " << row_index << ", col " << col_index << '\n';
 
             part_one_square_count += squareCount(forest_map, row_index, col_index);
             part_two_square_count += rotatedSquareCount(forest_map, row_index, col_index);
