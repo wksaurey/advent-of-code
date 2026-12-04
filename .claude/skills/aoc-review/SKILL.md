@@ -18,6 +18,7 @@ Kolter solves these himself. The review checks convention and readability; it ne
 1. **Read prior notes first.** `.claude/notes/*review*.md`: anything marked KEPT or DROPPED with "do not re-raise" stays closed. Repeats of an open earlier finding are labelled "repeat from the dayNN review".
 2. **Run the mechanical checks** from `cpp/`:
    - `g++ -std=c++20 -I. -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -fsyntax-only <YEAR>/dayNN.cpp` (his Makefile uses only `-Wall -Wextra`; say which warnings his default build would not show)
+   - the same strict build again with `-DDEBUG`: `#ifdef DEBUG` code is invisible to the normal build and goes stale on refactors
    - trailing whitespace (`grep -nE ' +$'`), lines over 100 chars, final newline
    - `make NN [YEAR] test` (e.g. `make 03 test`; the `dayNN` goal form was dropped 2026-12-03) and record the output, so later edits can be checked for unchanged results
    - unused and missing includes (clangd `MissingIncludes: Strict` is on; `UnusedIncludes` is not)
