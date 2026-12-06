@@ -1,8 +1,22 @@
 #include <cstddef>
+#include <fstream>
 #include <iostream>
 #include <string>
-#include <vector>
-#include "util/io.h"
+
+std::string readToLine(const std::string& filename) {
+    std::string line;
+    std::ifstream file(filename);
+
+    if (file.is_open()) {
+        std::string temp_line;
+        while (std::getline(file, temp_line)) {
+            line = line + temp_line;
+        }
+        file.close();
+    }
+
+    return line;
+}
 
 const std::string BUILD_CODE_FAILURE = "";
 
@@ -32,30 +46,24 @@ int main(int argc, char *argv[]) {
         return 1;
     }
     std::string filename = argv[1];
-    auto lines = readLines(filename);
+    std::string line = readToLine(filename);
 
-    if (lines.empty()) {
+    if (line.empty()) {
         std::cerr << "Error opening the file or file is empty!\n";
         return 1;
     }
 
-    std::size_t total_instruction_length_one = 0;
-    std::size_t total_instruction_length_two = 0;
-    for (const auto& line : lines) {
-        std::cout << "---" << line << "---" << '\n';
-        for (int index=0; index < line.size(); index++) {
-            std::string pattern = line.substr(0, index+1);
-            std::string build_code = buildCode(line, pattern);
-            if (build_code != BUILD_CODE_FAILURE) {
-                std::cout << pattern << " : " << build_code << '\n';
-                total_instruction_length_one += build_code.size();
-                break;
-            }
+    std::cout << "---" << line << "---" << '\n';
+    for (int index=0; index < line.size(); index++) {
+        std::string pattern = line.substr(0, index+1);
+        std::string build_code = buildCode(line, pattern);
+        if (build_code != BUILD_CODE_FAILURE) {
+            std::cout << pattern << " : " << build_code << '\n';
+            std::cout << "Length: " << build_code.size() << '\n';
+            break;
         }
-        std::cout << '\n';
     }
-    std::cout << "Part One Total Length: " << total_instruction_length_one << '\n';
-    std::cout << "Part Two Total Length: " << total_instruction_length_two << '\n';
+    std::cout << '\n';
 
     return 0;
 }
